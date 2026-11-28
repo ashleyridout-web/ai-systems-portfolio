@@ -1,0 +1,840 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Integrated AI Systems Portfolio: case studies of the AI systems Ashley Ridout built and runs in his own health business.">
+<style>body{margin:0} img{max-width:100%}</style>
+<title>Integrated AI Systems Portfolio</title>
+<style>
+.sitenav { font-family: "Work Sans", Arial, sans-serif; font-size: 0.92rem; border-bottom: 1px solid #D4D4D4; background: transparent; }
+.sitenav .in { max-width: 68rem; margin: 0 auto; padding-block: 0.9rem; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: flex; flex-wrap: wrap; gap: 0.4rem 1.6rem; align-items: baseline; }
+.sitenav .name { font-weight: 600; color: #1B1B1B; margin-right: auto; text-decoration: none; }
+.sitenav a { color: #3D3D3D; text-decoration: none; }
+.sitenav a:hover, .sitenav a[aria-current] { color: #1B1B1B; text-decoration: underline; text-underline-offset: 0.25em; }
+.more { font-family: "Work Sans", Arial, sans-serif; font-size: 0.95rem; max-width: 40rem; margin: 0.8rem auto 0; }
+.more a { color: #C42B1C; text-underline-offset: 0.2em; }
+</style>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Work+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: a printed report set on screen. Black cover, then a margin column for section numbers beside a serif reading column. One red mark, used only where a person makes a decision. Deliberately a single light "paper" look. */
+:root {
+  --paper: #FFFFFF;
+  --ink: #1B1B1B;
+  --soft: #3D3D3D;
+  --muted: #767676;
+  --rule: #D4D4D4;
+  --hair: #E8E8E8;
+  --mark: #C42B1C;
+  --cover: #111111;
+  --cover-ink: #F2F2F2;
+  --cover-soft: #B9B9B9;
+  --sans: "Work Sans", Arial, sans-serif;
+  --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+body { background: var(--paper); color: var(--ink); font-family: var(--serif); font-size: 1.1rem; line-height: 1.6; font-optical-sizing: auto; }
+p { margin: 0; }
+a { color: inherit; text-decoration-color: var(--rule); text-underline-offset: 3px; }
+a:hover { text-decoration-color: var(--ink); }
+a:focus-visible { outline: 2px solid var(--mark); outline-offset: 3px; }
+strong { font-weight: 600; }
+.sans { font-family: var(--sans); }
+
+.page { max-width: 1060px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+
+/* Cover */
+.cover { background: var(--cover); color: var(--cover-ink); margin-top: calc(-1 * env(safe-area-inset-top, 0px)); padding-top: env(safe-area-inset-top, 0px); }
+.cover .page { padding-block: 3.2rem 3rem; display: flex; flex-direction: column; min-height: 34rem; }
+.brand { font-family: var(--sans); font-weight: 600; font-size: 0.95rem; color: #E8E8E8; }
+.cover h1 { font-family: var(--sans); font-weight: 600; font-size: clamp(2.1rem, 5.2vw, 3.5rem); line-height: 1.12; letter-spacing: -0.015em; max-width: 17ch; margin: 9rem 0 1.4rem; text-wrap: balance; }
+.cover .sub { font-size: 1.25rem; color: var(--cover-soft); max-width: 40ch; line-height: 1.5; }
+.cover .meta { margin-top: auto; padding-top: 3rem; font-family: var(--sans); font-size: 0.88rem; color: #A9A9A9; line-height: 1.7; }
+.cover .meta strong { color: #FFF; font-weight: 500; }
+
+/* Sections: margin column + reading column */
+.section { display: grid; grid-template-columns: 11rem minmax(0, 1fr); gap: 0 2.5rem; padding-block: 3.5rem; border-top: 1px solid var(--hair); }
+.section:first-of-type { border-top: 0; }
+.margin { font-family: var(--sans); font-size: 0.85rem; color: var(--muted); padding-top: 0.45rem; line-height: 1.45; }
+.margin .num { display: block; font-size: 1.9rem; font-weight: 400; color: var(--muted); line-height: 1; margin-bottom: 0.6rem; font-variant-numeric: tabular-nums; }
+.body { min-width: 0; max-width: 44rem; display: flex; flex-direction: column; gap: 1.1rem; }
+.body.wide { max-width: none; }
+h2 { font-family: var(--sans); font-weight: 600; font-size: clamp(1.55rem, 3vw, 1.95rem); line-height: 1.2; letter-spacing: -0.01em; margin: 0 0 0.3rem; text-wrap: balance; }
+h3 { font-family: var(--sans); font-weight: 600; font-size: 1.05rem; margin: 1.2rem 0 0; }
+.note { font-family: var(--sans); font-size: 0.84rem; color: var(--muted); line-height: 1.5; }
+
+/* Contents */
+.contents { list-style: none; margin: 0; padding: 0; font-family: var(--sans); font-size: 1rem; border-top: 1.2px solid var(--ink); }
+.contents li { display: grid; grid-template-columns: 2.2rem minmax(0, 1fr) auto; gap: 0.5rem; align-items: baseline; padding: 0.75rem 0; border-bottom: 1px solid var(--hair); }
+.contents .cn { color: var(--muted); }
+.contents a { text-decoration: none; }
+.contents a:hover .ct { text-decoration: underline; text-decoration-color: var(--ink); }
+.contents .cp { color: var(--muted); font-size: 0.86rem; }
+
+/* Run-in paragraphs */
+.runin strong { font-family: var(--sans); font-weight: 600; font-size: 0.97rem; }
+
+/* Study opener */
+.study-cover { border-top: 1.2px solid var(--ink); padding-block: 3rem 1rem; }
+.study-cover .kicker { font-family: var(--sans); font-size: 0.88rem; color: var(--muted); }
+.study-cover h2 { font-size: clamp(2rem, 4.6vw, 3rem); margin-top: 0.6rem; }
+.study-cover .standfirst { font-size: 1.3rem; line-height: 1.5; color: var(--soft); max-width: 36ch; margin-top: 1rem; }
+.study-cover .standfirst em { color: var(--ink); }
+
+/* Pull figures, set inline like a printed spread */
+.figures { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1.2px solid var(--ink); border-bottom: 1px solid var(--hair); }
+.figures div { padding: 1rem 1rem 1.1rem 0; display: flex; flex-direction: column; gap: 0.25rem; }
+.figures div + div { border-left: 1px solid var(--hair); padding-left: 1rem; }
+.figures b { font-family: var(--serif); font-weight: 400; font-size: 2.6rem; line-height: 1; font-variant-numeric: lining-nums tabular-nums; }
+.figures span { font-family: var(--sans); font-size: 0.82rem; color: var(--muted); line-height: 1.4; }
+
+/* The loop: rows with dots and a bracket */
+.loop { display: grid; grid-template-columns: 2.4rem 1.6rem 10rem minmax(0, 1fr); font-family: var(--sans); font-size: 0.98rem; margin-top: 0.4rem; }
+.loop .hd { font-size: 0.78rem; color: var(--muted); padding-bottom: 0.5rem; border-bottom: 1.2px solid var(--ink); }
+.loop .br { grid-column: 1; grid-row: 2 / span 4; position: relative; }
+.loop .br::before { content: ""; position: absolute; left: 1.55rem; top: 0.9rem; bottom: 0.9rem; width: 0.55rem; border: 1.2px solid var(--ink); border-right: 0; }
+.loop .br span { position: absolute; left: 0.1rem; top: 50%; transform: translateY(-50%) rotate(180deg); writing-mode: vertical-rl; font-size: 0.72rem; letter-spacing: 0.02em; white-space: nowrap; color: var(--soft); }
+.loop .dot, .loop .st, .loop .is { padding: 0.8rem 0; border-bottom: 1px solid var(--hair); }
+.loop .dot { position: relative; }
+.loop .dot::after { content: ""; position: absolute; left: 0.25rem; top: 1.15rem; width: 0.55rem; height: 0.55rem; border-radius: 50%; background: var(--ink); }
+.loop .st { font-weight: 600; padding-right: 0.8rem; }
+.loop .is { color: var(--soft); font-family: var(--serif); font-size: 1.02rem; }
+.loop .you .st, .loop .you.st { color: var(--mark); }
+.loop .dot.you::after { background: var(--mark); width: 0.7rem; height: 0.7rem; left: 0.18rem; top: 1.08rem; }
+.loop .is.you { color: var(--ink); }
+.loop .is.you em { font-style: normal; text-decoration: underline; text-decoration-color: var(--mark); text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
+.loop .side { font-size: 0.72rem; color: var(--mark); padding: 0.85rem 0; border-bottom: 1px solid var(--hair); }
+.loop .again { color: var(--muted); border-bottom: 1px dashed var(--rule); }
+.loop .dot.again::after { background: var(--paper); border: 1.2px dashed var(--muted); }
+
+/* Tables */
+.scroll { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-family: var(--sans); font-size: 0.93rem; line-height: 1.45; }
+th { text-align: left; font-weight: 600; font-size: 0.82rem; padding: 0 1rem 0.55rem 0; border-bottom: 1.2px solid var(--ink); vertical-align: bottom; }
+td { padding: 0.7rem 1rem 0.7rem 0; border-bottom: 1px solid var(--hair); vertical-align: top; color: var(--soft); }
+td:first-child { color: var(--ink); font-weight: 500; }
+td.c, th.c { text-align: center; }
+.veto { display: inline-block; width: 0.6rem; height: 0.6rem; border-radius: 50%; background: var(--ink); vertical-align: middle; }
+.board td:first-child { color: var(--muted); font-weight: 400; width: 2rem; }
+.board td.item { color: var(--ink); }
+.board .score { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.board .choice { white-space: nowrap; color: var(--muted); }
+.board .choice u { color: var(--mark); text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
+table.map { min-width: 560px; }
+
+/* Annotations: notes left in the margin for the draft */
+.todo { font-family: var(--sans); font-size: 0.88rem; color: var(--soft); border-left: 2px solid var(--mark); padding: 0.1rem 0 0.1rem 0.9rem; line-height: 1.5; }
+.todo b { color: var(--mark); font-weight: 600; }
+
+/* Box */
+.box { border: 1px solid var(--rule); padding: 1.3rem 1.4rem; display: flex; flex-direction: column; gap: 0.7rem; }
+.walk { aspect-ratio: 16 / 9; max-width: 100%; border: 1px solid var(--rule); background: repeating-linear-gradient(135deg, transparent 0 11px, var(--hair) 11px 12px); display: flex; align-items: flex-end; padding: 1.2rem; }
+.walk div { background: var(--paper); padding: 0.7rem 0.9rem; font-family: var(--sans); display: flex; flex-direction: column; gap: 0.15rem; }
+.walk b { font-weight: 600; }
+.walk span { font-size: 0.85rem; color: var(--muted); }
+
+/* System graphics: hub-and-ribbon diagrams on a grey panel */
+.panel { background: #F3F3F1; border: 1px solid var(--hair); padding: 1.4rem 1rem 1rem; overflow-x: auto; }
+.sys { display: block; width: 100%; height: auto; min-width: 620px; }
+.sys .tile { fill: #FFFFFF; stroke: #DADAD6; stroke-width: 1; }
+.sys .tile.strong { stroke: var(--ink); stroke-width: 1.2; }
+.sys .t1 { font-family: var(--sans); font-size: 15px; font-weight: 600; fill: var(--ink); }
+.sys .t2 { font-family: var(--sans); font-size: 12px; fill: var(--muted); }
+.sys .t2.c, .sys .t1.c, .sys .grp.c { text-anchor: middle; }
+.sys .grp { font-family: var(--sans); font-size: 11px; font-weight: 500; letter-spacing: 0.14em; fill: var(--muted); }
+.sys .rib { fill: none; stroke: var(--ink); stroke-linecap: round; }
+.sys .hub { fill: var(--cover); }
+.sys .mono { font-family: ui-monospace, Consolas, "Courier New", monospace; font-size: 14px; fill: #E9E9E9; }
+.sys .mono.dim { fill: #8C8C8C; font-size: 12.5px; }
+.sys .seat { fill: var(--ink); }
+.sys .seat.open { fill: #FFFFFF; stroke: var(--ink); stroke-width: 1.5; }
+.sys .human { fill: #FFFFFF; stroke: var(--mark); stroke-width: 2; }
+.sys .red { fill: var(--mark); }
+.sys .redline { fill: none; stroke: var(--mark); stroke-width: 3; }
+.sys .loopline { fill: none; stroke: var(--muted); stroke-width: 1.5; stroke-dasharray: 5 6; }
+.sys .arrowfill { fill: var(--muted); }
+.sys .pill { fill: var(--ink); }
+.sys .pilltext { font-family: var(--sans); font-size: 15px; font-weight: 600; fill: #FFFFFF; text-anchor: middle; }
+.sys .big { font-family: var(--sans); font-size: 22px; font-weight: 600; fill: var(--ink); text-anchor: middle; }
+.sys .ital { font-style: normal; }
+
+.sys .num { font-family: var(--serif); font-size: 40px; fill: var(--ink); text-anchor: middle; font-variant-numeric: lining-nums; }
+.sys .num.redn { fill: var(--mark); }
+.sys .s0 { fill: #C9C9C5; } .sys .s1 { fill: #BBBBB6; } .sys .s2 { fill: #ADADA8; } .sys .sc { fill: #DEDEDA; }
+.sys .sred { fill: var(--mark); } .sys .sink { fill: var(--ink); }
+.sys .line { fill: none; stroke: var(--ink); stroke-width: 1.5; }
+.sys .thick { fill: none; stroke: var(--ink); stroke-width: 3; }
+.sys .dash { fill: none; stroke: #A8A8A3; stroke-width: 1.5; stroke-dasharray: 4 5; }
+.sys .off { fill: #FFFFFF; stroke: #CFCFCB; stroke-width: 1; stroke-dasharray: 4 4; }
+.sys .t1.dim { fill: var(--muted); }
+.sys .barbg { fill: #E4E4E0; } .sys .barfg { fill: var(--ink); }
+.sys .redt { fill: var(--mark); }
+.sys .inkarrow { fill: var(--ink); } .sys .redarrow { fill: var(--mark); }
+.headline { font-family: var(--sans); font-weight: 600; font-size: clamp(1.25rem, 2.4vw, 1.5rem); line-height: 1.3; max-width: 36ch; text-wrap: balance; }
+.statusdoc { font-family: ui-monospace, Consolas, "Courier New", monospace; font-size: 0.86rem; line-height: 1.6; background: #F6F6F5; border: 1px solid var(--hair); padding: 1rem 1.1rem; white-space: pre-wrap; color: var(--soft); margin: 0; overflow-x: auto; }
+.board .why { color: var(--soft); }
+.board .fin { color: var(--mark); font-weight: 500; white-space: nowrap; }
+
+footer { border-top: 1.2px solid var(--ink); }
+footer .page { padding-block: 1.2rem 3rem; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem 2rem; font-family: var(--sans); font-size: 0.82rem; color: var(--muted); }
+
+@media (max-width: 820px) {
+  .section { grid-template-columns: minmax(0, 1fr); gap: 0.9rem; padding-block: 2.6rem; }
+  .margin { padding-top: 0; display: flex; gap: 0.8rem; align-items: baseline; }
+  .margin .num { display: inline; font-size: 1.2rem; margin: 0; }
+  .figures { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .figures div:nth-child(3) { border-left: 0; padding-left: 0; }
+  .figures div:nth-child(n+3) { border-top: 1px solid var(--hair); }
+}
+@media (max-width: 560px) {
+  body { font-size: 1.05rem; }
+  .cover .page { min-height: 0; }
+  .cover h1 { margin-top: 5rem; }
+  .loop { grid-template-columns: 1.6rem 6.4rem minmax(0, 1fr); }
+  .loop .br, .loop .hd.b { display: none; }
+  .loop .spacer { display: none; }
+  .loop .side { display: none; }
+  .contents .cp { display: none; }
+  .contents li { grid-template-columns: 2.2rem minmax(0, 1fr); }
+}
+
+/* ===== Editorial layout (v14): one centred reading column, figures break out wider, illustrations widest ===== */
+body { font-size: 1.125rem; line-height: 1.65; }
+.page { max-width: none; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.section { display: block; border-top: 0; padding-block: 1.6rem; }
+.part { padding-top: 5.5rem; }
+.body, .body.wide { max-width: 40rem; margin-inline: auto; display: flex; flex-direction: column; gap: 1.15rem; }
+.body > .panel, .body > .scroll, .body > .figures, .body > .loop, .body > .statusdoc { width: min(60rem, calc(100vw - 32px)); max-width: none; align-self: center; }
+.body > .panel.art { width: min(46rem, calc(100vw - 32px)); padding: 0; background: none; border: 0; margin-block: 0.6rem 0.2rem; }
+.body > .panel.art + .note { width: min(46rem, calc(100vw - 32px)); }
+.body > .panel.art img { display: block; width: 100%; height: auto; }
+.body > .panel.art + .note, .body > .panel + .note { width: min(60rem, calc(100vw - 32px)); align-self: center; margin-top: -0.4rem; border-top: 1px solid var(--hair); padding-top: 0.5rem; }
+
+.kicker-line { font-family: var(--sans); font-size: 0.78rem; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); margin: 0; display: flex; gap: 0.7rem; align-items: baseline; }
+.kicker-line b { color: var(--mark); font-weight: 600; letter-spacing: 0.06em; }
+h2 { font-family: var(--serif); font-weight: 600; font-size: clamp(2rem, 4.2vw, 2.8rem); line-height: 1.12; letter-spacing: -0.012em; margin: 0; }
+h3, .body h3 { font-family: var(--sans); font-weight: 600; font-size: 1.2rem; line-height: 1.3; margin: 1.1rem 0 0; }
+.body > h3:first-child { margin-top: 0; }
+.headline { font-family: var(--sans); font-weight: 400; font-size: clamp(1.15rem, 2.1vw, 1.32rem); line-height: 1.5; color: var(--soft); max-width: none; }
+.dropcap::first-letter { float: left; font-family: var(--serif); font-weight: 600; font-size: 3.7em; line-height: 0.82; padding: 0.08em 0.12em 0 0; color: var(--ink); }
+.pull { font-family: var(--serif); font-weight: 600; font-size: clamp(1.4rem, 2.8vw, 1.8rem); line-height: 1.3; color: var(--ink); border-top: 2px solid var(--mark); border-bottom: 1px solid var(--rule); padding-block: 0.9rem; margin: 0.8rem 0; }
+
+/* Cover */
+.cover { background: var(--paper); color: var(--ink); margin-top: 0; padding-top: 0; }
+.cover .page { min-height: 0; padding-block: 1.4rem 1rem; display: block; }
+.masthead { max-width: 74rem; margin: 0 auto; display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; font-family: var(--sans); font-size: 0.82rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); border-bottom: 1.5px solid var(--ink); padding-bottom: 0.7rem; }
+.masthead b { color: var(--ink); font-weight: 600; }
+.cover-text { max-width: 52rem; margin: 4.5rem auto 2.6rem; text-align: center; display: flex; flex-direction: column; gap: 1.2rem; align-items: center; }
+.cover h1 { font-family: var(--serif); font-weight: 600; font-size: clamp(2.5rem, 6vw, 4.4rem); line-height: 1.05; letter-spacing: -0.02em; margin: 0; max-width: 15ch; color: var(--ink); }
+.cover .sub { font-family: var(--serif); font-size: clamp(1.15rem, 2.2vw, 1.35rem); color: var(--soft); max-width: 36rem; line-height: 1.5; }
+.cover .byline { font-family: var(--sans); font-size: 0.85rem; color: var(--muted); }
+.hero { max-width: 54rem; margin: 0 auto; }
+.hero img { display: block; width: 100%; height: auto; }
+.hero figcaption { font-family: var(--sans); font-size: 0.8rem; color: var(--muted); border-top: 1px solid var(--hair); margin-top: 0.5rem; padding-top: 0.5rem; }
+
+/* Case study openers */
+.study-cover { border-top: 0; padding-block: 6rem 1rem; max-width: 46rem; margin-inline: auto; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 0.9rem; }
+.study-cover::before { content: ""; display: block; width: 3rem; border-top: 2px solid var(--mark); margin-bottom: 0.6rem; }
+.study-cover .kicker { font-family: var(--sans); font-size: 0.78rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+.study-cover h2 { font-size: clamp(2.4rem, 5.5vw, 3.8rem); margin: 0; line-height: 1.05; }
+.study-cover .standfirst { font-family: var(--sans); font-weight: 400; font-size: clamp(1.1rem, 2vw, 1.28rem); line-height: 1.5; color: var(--soft); max-width: 34rem; margin: 0; }
+.study-cover .standfirst em { font-style: normal; color: var(--ink); }
+
+footer .page { max-width: 74rem; margin: 0 auto; }
+@media (max-width: 560px) {
+  .cover-text { margin-top: 2.5rem; }
+  .part { padding-top: 3.5rem; }
+  .study-cover { padding-top: 3.5rem; }
+}
+
+/* Paper: page printed on the same stock as the illustrations */
+:root { --paper: #F2EAE2; --hair: #E2D8CE; --rule: #CFC3B7; }
+body { background: var(--paper); }
+.panel { background: rgba(60, 40, 20, 0.035); border-color: var(--hair); }
+.body > .panel.art img, .hero img {
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 2.5%, #000 97.5%, transparent 100%), linear-gradient(to bottom, transparent 0, #000 3.5%, #000 96.5%, transparent 100%);
+  -webkit-mask-composite: source-in; mask-image: linear-gradient(to right, transparent 0, #000 2.5%, #000 97.5%, transparent 100%), linear-gradient(to bottom, transparent 0, #000 3.5%, #000 96.5%, transparent 100%); mask-composite: intersect; }
+.statusdoc { background: rgba(60, 40, 20, 0.04); }
+.study-cover .standfirst em { font-style: normal; color: var(--ink); font-weight: 500; }
+.contents .cn { color: var(--mark); font-variant-numeric: tabular-nums; }
+
+/* v17: skim strips and case list */
+.glance { width: min(60rem, calc(100vw - 32px)); align-self: center; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 2px solid var(--ink); border-bottom: 1px solid var(--rule); }
+.glance > div { padding: 1rem 1.2rem 1.2rem 0; display: flex; flex-direction: column; gap: 0.45rem; }
+.glance > div + div { border-left: 1px solid var(--rule); padding-left: 1.2rem; }
+.glance h4 { margin: 0; font-family: var(--sans); font-size: 0.95rem; font-weight: 600; color: var(--ink); }
+.glance > div:last-child h4 { color: var(--mark); }
+.glance p { margin: 0; font-size: 1rem; line-height: 1.55; color: var(--soft); }
+.cases { list-style: none; margin: 0.2rem 0 0; padding: 0; border-top: 2px solid var(--ink); }
+.cases li { border-bottom: 1px solid var(--rule); }
+.cases a { display: flex; flex-direction: column; gap: 0.15rem; padding: 0.8rem 0; text-decoration: none; }
+.cases b { font-family: var(--sans); font-weight: 600; font-size: 1.02rem; color: var(--ink); }
+.cases a:hover b { text-decoration: underline; text-decoration-color: var(--mark); }
+.cases span { font-size: 1rem; color: var(--soft); }
+.study-cover h2 { font-size: clamp(2.1rem, 4.6vw, 3.2rem); max-width: 20ch; }
+.closing { padding-top: 5rem; }
+.body > .panel.art + .note { width: min(46rem, calc(100vw - 32px)); }
+/* v19: everything except illustrations sits on the text column */
+.body > .panel:not(.art), .body > .scroll, .body > .figures, .body > .loop, .body > .statusdoc, .glance { width: 100%; max-width: 100%; align-self: stretch; }
+.body > .panel:not(.art) + .note { width: 100%; align-self: stretch; }
+.glance > div { padding-right: 0.9rem; }
+.glance > div + div { padding-left: 0.9rem; }
+.glance p { font-size: 0.97rem; }
+@media (max-width: 760px) { .glance { grid-template-columns: minmax(0, 1fr); } .glance > div + div { border-left: 0; padding-left: 0; border-top: 1px solid var(--rule); } }
+
+/* v21: contact */
+.contact { margin: 0; border-top: 2px solid var(--ink); }
+.contact > div { display: flex; flex-wrap: wrap; gap: 0.2rem 1rem; align-items: baseline; padding: 0.75rem 0; border-bottom: 1px solid var(--rule); }
+.contact dt { font-family: var(--sans); font-weight: 600; font-size: 0.95rem; min-width: 6rem; }
+.contact dd { margin: 0; font-size: 1.1rem; user-select: all; }
+.contact a { text-decoration-color: var(--mark); }
+/* v20: closing steps */
+.steps { list-style: none; margin: 0; padding: 0; counter-reset: st; border-top: 2px solid var(--ink); }
+.steps li { counter-increment: st; position: relative; padding: 0.85rem 0 0.85rem 2.6rem; border-bottom: 1px solid var(--rule); }
+.steps li::before { content: counter(st); position: absolute; left: 0; top: 0.85rem; font-family: var(--serif); font-size: 1.6rem; line-height: 1; color: var(--mark); }
+.steps strong { font-family: var(--sans); font-weight: 600; font-size: 1rem; display: block; margin-bottom: 0.15rem; }
+
+</style>
+</head>
+<body>
+<nav class="sitenav"><div class="in"><a class="name" href="index.html">Ashley Ridout</a><a href="index.html">Process maps</a><a href="portfolio.html" aria-current="page">Case studies</a><a href="https://www.linkedin.com/in/ashleyridout">LinkedIn</a></div></nav>
+
+
+<div class="cover">
+  <div class="page">
+    <div class="masthead"><span><b>Ashley Ridout</b></span><span>November 2026</span></div>
+    <div class="cover-text">
+      <h1>Integrated AI Systems Portfolio</h1>
+      <p class="sub">Four working systems from my own business: what each one does, why I built it and what it has changed.</p>
+    </div>
+    <figure class="hero" style="margin:0 auto">
+      <img src="assets/hero-workshop.jpg" alt="A vintage workshop where small machines run on their own, a sorting machine, a printing press, an adding machine and a little railway, sending paper along belts and tubes to one desk, where a person seen from behind holds a red pen over five cards.">
+      <figcaption>The machines do the routine work; the decisions come to one desk. Illustration made with ChatGPT from my brief.</figcaption>
+    </figure>
+  </div>
+</div>
+
+<main class="page">
+
+  <section class="section part" id="intro">
+    <div class="body">
+      <h2>Why I built these systems</h2>
+      <p class="dropcap">I run a health business on my own: a clinic, a YouTube channel with 241,000 subscribers, an email list, social media and a website. The weekly work around all of that, planning content, keeping the books and posting on every platform, was the part that kept slipping, because there was only one of me doing it.</p>
+      <p>So I started building AI systems to take on the routine parts, one job at a time. Each one does the work on its own and then brings me a short list of decisions, because I wanted the time back without handing over the judgement. They now work together like departments in a company, and nothing leaves the business until I've signed it off.</p>
+      <p>To be honest, I don't write code. I design how each system works, what it reads, what it produces, what counts as good enough and where I sign off, and AI coding tools build it to that design. Everything here is running in my business now, and the examples come from real weeks.</p>
+      <h3>In this portfolio</h3>
+      <ol class="cases">
+        <li><a href="#growth-engine"><b>Case study 1: The Growth Engine</b><span>Turns hundreds of audience comments into five content decisions a week</span></a></li>
+        <li><a href="#finance"><b>Case study 2: Bookkeeping and the Finance agent</b><span>Keeps the books up to date and tells Marketing where to focus each week</span></a></li>
+        <li><a href="#make"><b>Case study 3: Social posting in Make.com</b><span>Turns one idea into a reviewed post on each platform</span></a></li>
+        <li><a href="#together"><b>Case study 4: How it all works together</b><span>Six departments, one weekly loop and one person approving</span></a></li>
+        <li><a href="#help"><b>How AI could help your business</b><span>Where it helps most, how I'd bring it into a team and how I'd measure it</span></a></li>
+      </ol>
+    </div>
+  </section>
+
+</main>
+
+<article class="page" id="growth-engine">
+  <div class="study-cover">
+    <h2>Case study 1: The Growth Engine</h2>
+    <p class="standfirst">Every Monday morning it reads hundreds of comments and turns them into <em>five things for me to decide on.</em></p>
+  </div>
+
+
+  <section class="section">
+    <div class="body wide">
+      <div class="panel art">
+        <img src="assets/ge-sorting-machine.jpg" alt="A vintage sorting machine labelled Growth Engine, Mon 09:00. Hundreds of paper comment slips pour into the top, tagged 480 comments in. Five clean cards come out into a tray labelled Top 5, for me to decide, where a hand holds a red pen. A string runs from the tray back to the top, tagged my notes go back in." style="display:block;width:100%;height:auto">
+      </div>
+      <p class="note">Illustration made with ChatGPT from my brief. The 480 comments are from the week of 16 November 2026.</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="body">
+      <div class="glance">
+        <div><h4>What it does</h4><p>Every Monday it reads the comments on my videos, my call notes and email replies, spots what my audience keeps asking about and drafts the week's content. A panel of AI reviewers checks every piece before it reaches me.</p></div>
+        <div><h4>Why I built it</h4><p>I couldn't read hundreds of comments every week, so my content decisions came down to instinct, and I was planning, writing and designing everything myself.</p></div>
+        <div><h4>What it has improved</h4><p>My content now starts from what people are actually asking, with a running count of each theme. I review a ranked top 5 in one 45-minute slot on a Monday instead of a long list, and weak drafts are caught before they get to me.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="body wide">
+      <h3>How it works</h3>
+      <p>Six stages run in order. The first four happen on their own while I'm doing something else. The fifth is mine.</p>
+      <div class="loop" role="table" aria-label="The six stages of the weekly loop">
+        <div class="hd b"></div><div class="hd"></div><div class="hd">Stage</div><div class="hd">What happens</div>
+        <div class="br"><span>Runs on its own</span></div>
+        <div class="dot"></div><div class="st">Listen</div><div class="is">Reads new comments on my recent and most-watched videos, plus call notes, testimonials, email replies, and Finance's weekly status</div>
+        <div class="dot"></div><div class="st">Spot</div><div class="is">Checks seven competitor channels for videos doing 2.5 times their usual views</div>
+        <div class="dot"></div><div class="st">Produce</div><div class="is">Writes and designs carousels, Stories, a blog post, Shorts scripts, video briefs and the Thursday email</div>
+        <div class="dot"></div><div class="st">Review</div><div class="is">Six AI reviewers score each piece and send it back for changes, described below</div>
+        <div class="side spacer">Me</div><div class="dot you"></div><div class="st you">Decide</div><div class="is you">I approve, park or bin a <em>ranked top 5</em> and leave notes</div>
+        <div class="spacer"></div><div class="dot"></div><div class="st">Measure</div><div class="is">Subscribers, comments, views and email clicks, plus the one bottleneck to fix this week</div>
+        <div class="spacer"></div><div class="dot again"></div><div class="st again">Next Monday</div><div class="is again">Starts again, reading my decisions and notes so the suggestions move towards what I use</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="body wide">
+      <h3>The review council</h3>
+      <p>Every draft is read by six separate AI reviewers, each with its own written brief. A piece passes at 7 out of 10, as long as none of the four reviewers marked below has blocked it.</p>
+      <div class="scroll">
+        <table>
+          <thead><tr><th>Reviewer</th><th>What it checks</th><th class="c">Can block</th></tr></thead>
+          <tbody>
+            <tr><td>Growth Strategist</td><td>Chairs the review; every piece needs a clear job, such as reach or sign-ups</td><td class="c"><span class="veto" aria-label="yes"></span></td></tr>
+            <tr><td>Clinician</td><td>Health claims and safety warnings, held to what I'd say in clinic</td><td class="c"><span class="veto" aria-label="yes"></span></td></tr>
+            <tr><td>Voice Editor</td><td>Sounds like me and follows my writing rules</td><td class="c"><span class="veto" aria-label="yes"></span></td></tr>
+            <tr><td>Design Critic</td><td>Looks at every rendered slide</td><td class="c"><span class="veto" aria-label="yes"></span></td></tr>
+            <tr><td>Audience Advocate</td><td>Reads it the way a viewer would</td><td class="c"></td></tr>
+            <tr><td>Data Analyst</td><td>Compares it with what has worked before</td><td class="c"></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>A piece that fails is revised and reviewed again, up to three rounds. If it still hasn't passed, it comes to me marked &ldquo;needs your eye&rdquo; with the reviewers' notes. If a reviewer can't run at all, the piece is held as incomplete and is never counted as a pass.</p>
+      <p class="runin"><strong>A real example.</strong> On 24 November the engine wrote a sales invite for people who had replied to my emails. The Growth Strategist blocked the first draft at 6.8: it read like a template, hedged its ask twice, and never said what the programme cost. The second draft added my own seven-year back story, the price and one direct ask, and passed at 8.0 with every reviewer at 8.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="body wide">
+      <h3>Monday's top 5</h3>
+      <p>Everything goes onto a web board that shows only a ranked top 5, so the review fits one slot on Monday morning instead of a list of 24. Each item gets Approve, Maybe, Bin or Redo, plus a note if I want something changed. Items that Finance caused are marked on the board.</p>
+      <div class="scroll">
+        <table class="board">
+          <thead><tr><th></th><th>Week of 23 November, after Finance's status</th><th>Why it's here</th><th>Council</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td class="item">Priority project: add tracked links to the three most-watched videos</td><td class="why">This week's bottleneck</td><td class="score">8.8</td></tr>
+            <tr><td>2</td><td class="item">Thursday email: &ldquo;Which phase are you in?&rdquo;, the paid plan offer</td><td class="fin">Finance: online focus</td><td class="score">7.2</td></tr>
+            <tr><td>3</td><td class="item">Personal invite to a coaching call, for people who replied to the emails</td><td class="fin">Finance: online focus</td><td class="score">8.0</td></tr>
+            <tr><td>4</td><td class="item">No-pitch check-in with recent clinic patients</td><td class="fin">Finance: clinic focus</td><td class="score">n/a</td></tr>
+            <tr><td>5</td><td class="item">Carousel: Told it's &ldquo;just wear and tear&rdquo;? Ask these 5 questions</td><td class="why">Format test</td><td class="score">7.6</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">The real top 5 on 24 November. Two carousels that were ready to post moved to the backlog to make room.</p>
+      <p class="runin"><strong>Nothing goes out on its own.</strong> No post, email or page is published without me.</p>
+      <p class="runin"><strong>Care with people's data.</strong> Comments are public. Clients appear by initials only, and nothing from a call is ever published.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="body">
+      <h3>Results</h3>
+      <p>The loop has run every week since November 2026. Each run turns hundreds of comments into a handful of themes with running counts, so I can see which problems keep coming up: training while recovering from an injury leads with 30 mentions this year. In its third week every piece passed review within two rounds, and in its fourth it began responding to Finance.</p>
+    </div>
+  </section>
+
+</article>
+
+<article class="page" id="finance">
+  <div class="study-cover">
+    <h2>Case study 2: Bookkeeping and the Finance agent</h2>
+    <p class="standfirst">Every Sunday it checks the books, works out where the month stands, and <em>tells Marketing where the gap is.</em></p>
+  </div>
+
+
+  <section class="section">
+    <div class="body wide">
+      <div class="panel art"><img src="assets/finance-desk.jpg" alt="An old bookkeeper desk with a brass plate reading Finance. A messy heap of bank slips sits on the left, a pigeonhole rack sorts them in the middle with one red-labelled slot reading for my OK, and an open ledger on the right is headed Sunday 19:00."></div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="body">
+      <div class="glance">
+        <div><h4>What it does</h4><p>Every Sunday it matches the week's bank lines to invoices and receipts, books only what I approve, then works out where the month stands against target and tells Marketing which part of the business is behind.</p></div>
+        <div><h4>Why I built it</h4><p>My bookkeeping had fallen a long way behind, and I only found out how a month had gone once it was over and too late to do anything about it.</p></div>
+        <div><h4>What it has improved</h4><p>The backlog went from 234 lines waiting to none in two weeks, five double-counted costs were found and fixed, and every Sunday I can see whether the month is on track while there's still time to act.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="body wide">
+      <h3>First run</h3>
+      <div class="figures">
+        <div><b>234</b><span>bank lines waiting for approval before the first run, 1 Nov</span></div>
+        <div><b>1</b><span>left after it, held back for a question</span></div>
+        <div><b>0</b><span>waiting by the second weekly run, 15 Nov</span></div>
+        <div><b>5</b><span>double-counted costs found and fixed in that run</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="body wide">
+      <h3>How it works</h3>
+      <div class="loop" role="table" aria-label="The Sunday finance run">
+        <div class="hd b"></div><div class="hd"></div><div class="hd">Step</div><div class="hd">What happens</div>
+        <div class="br" style="grid-row: 2 / span 2"><span>Bookkeeping</span></div>
+        <div class="dot"></div><div class="st">Match</div><div class="is">Reads the week's bank lines and matches each one to an invoice or payment email in my inbox</div>
+        <div class="dot"></div><div class="st">Sort</div><div class="is">Groups them with a suggested category, and flags anything it can't match or that looks wrong</div>
+        <div class="side spacer">Me</div><div class="dot you"></div><div class="st you">Approve</div><div class="is you">I check the grouped summary and it books <em>only what I approve</em>, while anything unclear goes on a list for the accountant</div>
+        <div class="spacer"></div><div class="dot"></div><div class="st">Track</div><div class="is">The Finance agent reads the books (read only) and works out the month by stream against target, the tax reserve and the VAT threshold</div>
+        <div class="spacer"></div><div class="dot"></div><div class="st">Tell</div><div class="is">Writes a weekly report, and a status for Marketing that says which stream is behind and the quickest way to close it</div>
+        <div class="spacer"></div><div class="dot again"></div><div class="st again">Next Sunday</div><div class="is again">Reads Marketing's reply and reports whether the stream it targeted moved</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="body wide">
+      <h3>What Finance sends Marketing</h3>
+      <p>A short status in a fixed format, so the marketing system can read it without a person passing it on. Shown here with example figures.</p>
+<pre class="statusdoc">run: Sunday 19:00
+status: behind
+days_left: 7
+clinic_forecast: 88% of target
+online_forecast: 64% of target
+stream_behind: both
+quickest_routes: coaching programme sales, paid plan offer (online);
+                 follow-up appointments with local patients (clinic)</pre>
+      <p>Marketing reads it at 9am on Monday, changes the top 5 (see the table in case study one), and writes back what it changed and what Finance should watch. The status is ignored if it's more than eight days old, so a missed Sunday never drives a stale decision.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="body">
+      <h3>Guardrails</h3>
+      <p class="runin"><strong>Read only.</strong> The Finance agent can't approve, edit or delete anything in the accounts. It reports and recommends.</p>
+      <p class="runin"><strong>People by initials.</strong> Bank lines show people's full names, but reports and memos only ever use initials.</p>
+      <p class="runin"><strong>No money talk in public.</strong> Marketing can push an offer harder when Finance asks, but content never mentions income or targets.</p>
+      <p class="runin"><strong>At most three questions.</strong> It only asks me something when the answer changes the numbers.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="body">
+      <h3>How it was built</h3>
+      <p>I designed both departments: what each reads, the rules they follow, the status format between them and where I sign off. Claude Code, Anthropic's AI coding assistant, built them to that design. They run on a schedule on my own computer every Sunday evening and Monday morning.</p>
+    </div>
+  </section>
+</article>
+
+<article class="page" id="make">
+  <div class="study-cover">
+    <h2>Case study 3: Social posting in Make.com</h2>
+    <p class="standfirst">One row in a spreadsheet becomes a post on each platform, <em>with two points where I say yes.</em></p>
+  </div>
+
+
+  <section class="section">
+    <div class="body wide">
+      <div class="panel art">
+        <img src="assets/make-railway.jpg" alt="A railway scene. A departure board shows the row New post idea. A handcar carrying one sheet of paper runs through two striped barriers signed Gate 1: Generate and Gate 2: Post, with a hand lifting the second barrier, then the track splits to platforms signed Facebook and Instagram." style="display:block;width:100%;height:auto">
+      </div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="body">
+      <div class="glance">
+        <div><h4>What it does</h4><p>I put an idea in one row of a spreadsheet. AI writes the post for each platform and makes an image, I check and edit it, and when I set it to Post it goes out on Facebook and Instagram.</p></div>
+        <div><h4>Why I built it</h4><p>Writing every idea three ways, making an image that fit the brand and uploading it to each site by hand took a lot of time for each post.</p></div>
+        <div><h4>What it has improved</h4><p>More than 30 posts have gone out this way, at about 2 minutes of my time each, with my own photo swapped in whenever the AI image isn't right.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="body">
+      <h3>How it works</h3>
+      <p>A Google Sheet is the control panel: one row per idea, and a status column that drives everything. Make.com checks the sheet every 15 minutes.</p>
+      <p class="runin"><strong>Generate.</strong> When a row says &ldquo;Generate Content for the Platforms&rdquo;, AI writes the copy for each platform, a second step writes an image prompt in the brand colours, a third makes the image, and the image is hosted online. The row moves to &ldquo;Ready for Review&rdquo;.</p>
+      <p class="runin"><strong>Review.</strong> I read and edit the copy in the sheet. If I'd rather use my own photo, I paste its link and the system uses mine instead of the AI image.</p>
+      <p class="runin"><strong>Publish.</strong> When I set the row to &ldquo;Post Content&rdquo;, it posts to Facebook and Instagram and marks the row &ldquo;Posted&rdquo;.</p>
+      <p class="note">More than 30 posts published this way, about 2 minutes of my time per post once the image is right. LinkedIn was in the first version; when its connector failed I took it out rather than leave a step that breaks every run.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="body wide">
+      <h3>The real thing</h3>
+      <div class="panel" style="padding:0.8rem"><img src="assets/make-scenario.png" alt="The Make.com scenario: a Google Sheets trigger and a router; one branch runs three OpenAI steps, Cloudinary and a sheet update; the other branch picks my image or the AI image, posts to Facebook and Instagram, and updates the sheet." style="display:block;width:100%;height:auto"></div>
+      <p class="note">The scenario as built: 16 steps across two branches. Top: generate. Middle and bottom: publish with my own image, or with the AI image.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="body">
+      <h3>What I learned</h3>
+      <p class="runin"><strong>Let finished work leave the queue.</strong> The sheet search returned rows from the top, so old posted rows could crowd out new ones. A queue needs finished items to drop out of it, otherwise the system keeps getting stuck on old rows.</p>
+      <p class="runin"><strong>Exact wording is part of the system.</strong> The status words are what the filters match on. One changed word and a row silently stops moving, so the statuses are fixed and written down.</p>
+      <p class="runin"><strong>Always keep a human override.</strong> AI images are usually good enough. The option to swap in my own photo covers the times they aren't, so a weak image never holds up a good post.</p>
+    </div>
+  </section>
+</article>
+
+<article class="page" id="together">
+  <div class="study-cover">
+    <h2>Case study 4: How it all works together</h2>
+    <p class="standfirst">Six departments, one weekly loop, and <em>one person approving what leaves the business.</em></p>
+  </div>
+
+  <section class="section">
+    <div class="body">
+      <div class="glance">
+        <div><h4>What it does</h4><p>It organises the systems like departments in a company. They pass short written updates to each other, so when Finance sees the month is behind on a Sunday, Marketing changes what it puts in front of me on the Monday.</p></div>
+        <div><h4>Why I built it</h4><p>Every system used to report only to me, so I was the only link between them, and a warning from Finance went nowhere unless I picked it up and acted on it.</p></div>
+        <div><h4>What it has improved</h4><p>The first week the link ran, Finance's Sunday status reached Marketing on its own, and by Monday morning my top 5 included a new sales invite and a check-in with recent clinic patients, without me passing anything on.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="structure">
+    <div class="body wide">
+      <h3>The business, organised like a company</h3>
+      <p class="headline">Six departments, each with AI doing the routine work, and me approving everything that leaves the business.</p>
+      <div class="panel art"><img src="assets/org-building.jpg" alt="A cutaway office building. On the top floor, behind a door marked Me, a person holds a red pen over five cards. Below are six rooms signed Marketing, Finance, Sales, Operations, Clinical and Technology, each with a vintage machine at work; the Sales room is still half furnished. A brass tube links Marketing and Finance, and the building stands on a foundation carved Shared knowledge base."></div>
+      <p class="note">Illustration made with ChatGPT from my brief. The chart below shows every system in detail.</p>
+      <div class="panel">
+        <svg class="sys" viewBox="0 0 1000 720" role="img" aria-labelledby="org-t org-d">
+          <title id="org-t">Organisation chart of Precision Wellbeing's AI departments</title>
+          <desc id="org-d">Ashley approves five items a week at the top. Six departments sit below him, each running AI systems: some on a schedule, some when he asks. Marketing and Finance have AI managers and talk to each other weekly; the other four get their managers next. Everything rests on one shared knowledge base.</desc>
+          <defs><marker id="ao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="redarrow"/></marker></defs>
+          <rect class="human" x="400" y="14" width="200" height="66" rx="10"/><text class="t1 c redt" x="500" y="42">Me</text><text class="t2 c" x="500" y="62">approve 5 items, Mon 11:00</text>
+          <rect class="off" x="630" y="24" width="150" height="46" rx="8"/><text class="t2" x="643" y="43">CEO agent</text><text class="t2" x="643" y="60">weekly summary, next</text>
+          <path class="line" d="M500 80 V104 M83.5 104 H918.5 M83.5 104 V130 M250.5 104 V130 M417.5 104 V130 M584.5 104 V130 M751.5 104 V130 M918.5 104 V130"/>
+          <rect class="tile strong" x="6" y="130" width="155" height="58" rx="8"/><text class="t1" x="18" y="154">Marketing</text><text class="t2" x="18" y="174">AI manager built</text>
+          <rect class="tile" x="6" y="270" width="155" height="44" rx="7"/>
+          <circle class="seat" cx="18" cy="285" r="3.5"/>
+          <text class="t1" style="font-size:12.5px" x="28" y="289">Growth Engine</text><text class="t2" style="font-size:11px" x="28" y="305">Mon 09:00</text>
+          <rect class="tile" x="6" y="322" width="155" height="44" rx="7"/>
+          <circle class="seat" cx="18" cy="337" r="3.5"/>
+          <text class="t1" style="font-size:12.5px" x="28" y="341">Social posting</text><text class="t2" style="font-size:11px" x="28" y="357">Make.com, on approval</text>
+          <rect class="tile" x="6" y="374" width="155" height="44" rx="7"/>
+          <circle class="seat" cx="18" cy="389" r="3.5"/>
+          <text class="t1" style="font-size:12.5px" x="28" y="393">Instagram DMs</text><text class="t2" style="font-size:11px" x="28" y="409">ManyChat, always on</text>
+          <rect class="tile" x="6" y="426" width="155" height="44" rx="7"/>
+          <circle class="seat" cx="18" cy="441" r="3.5"/>
+          <text class="t1" style="font-size:12.5px" x="28" y="445">Welcome emails</text><text class="t2" style="font-size:11px" x="28" y="461">always on</text>
+          <rect class="tile" x="6" y="478" width="155" height="44" rx="7"/>
+          <circle class="seat open" cx="18" cy="493" r="3.5"/>
+          <text class="t1" style="font-size:12.5px" x="28" y="497">Shorts builder</text><text class="t2" style="font-size:11px" x="28" y="513">cuts finished shorts</text>
+          <rect class="tile" x="6" y="530" width="155" height="44" rx="7"/>
+          <circle class="seat open" cx="18" cy="545" r="3.5"/>
+          <text class="t1" style="font-size:12.5px" x="28" y="549">Video graphics</text><text class="t2" style="font-size:11px" x="28" y="565">animated, per episode</text>
+          <rect class="tile strong" x="173" y="130" width="155" height="58" rx="8"/><text class="t1" x="185" y="154">Finance</text><text class="t2" x="185" y="174">AI manager built</text>
+          <rect class="tile" x="173" y="270" width="155" height="44" rx="7"/>
+          <circle class="seat" cx="185" cy="285" r="3.5"/>
+          <text class="t1" style="font-size:12.5px" x="195" y="289">Bookkeeping run</text><text class="t2" style="font-size:11px" x="195" y="305">Sun 19:00</text>
+          <rect class="tile" x="173" y="322" width="155" height="44" rx="7"/>
+          <circle class="seat" cx="185" cy="337" r="3.5"/>
+          <text class="t1" style="font-size:12.5px" x="195" y="341">Finance report</text><text class="t2" style="font-size:11px" x="195" y="357">Sun, after the books</text>
+          <rect class="tile" x="173" y="374" width="155" height="44" rx="7"/>
+          <circle class="seat" cx="185" cy="389" r="3.5"/>
+          <text class="t1" style="font-size:12.5px" x="195" y="393">Memo to Marketing</text><text class="t2" style="font-size:11px" x="195" y="409">every Sunday</text>
+          <rect class="off" x="340" y="130" width="155" height="58" rx="8"/><text class="t1" x="352" y="154">Sales</text><text class="t2" x="352" y="174">manager next</text>
+          <rect class="tile" x="340" y="270" width="155" height="44" rx="7"/>
+          <circle class="seat open" cx="352" cy="285" r="3.5"/>
+          <text class="t1" style="font-size:12.5px" x="362" y="289">Brand deal desk</text><text class="t2" style="font-size:11px" x="362" y="305">quotes and invoices</text>
+          <rect class="tile" x="340" y="322" width="155" height="44" rx="7"/>
+          <circle class="seat" cx="352" cy="337" r="3.5"/>
+          <text class="t1" style="font-size:12.5px" x="362" y="341">Call notes</text><text class="t2" style="font-size:11px" x="362" y="357">feed the Growth Engine</text>
+          <rect class="off" x="340" y="374" width="155" height="44" rx="7"/>
+          <text class="t1 dim" style="font-size:12.5px" x="362" y="393">Sales pipeline</text><text class="t2" style="font-size:11px" x="362" y="409">kept by hand for now</text>
+          <rect class="off" x="507" y="130" width="155" height="58" rx="8"/><text class="t1" x="519" y="154">Operations</text><text class="t2" x="519" y="174">manager next</text>
+          <rect class="tile" x="507" y="270" width="155" height="44" rx="7"/>
+          <circle class="seat" cx="519" cy="285" r="3.5"/>
+          <text class="t1" style="font-size:12.5px" x="529" y="289">Client workout app</text><text class="t2" style="font-size:11px" x="529" y="305">in use with clients</text>
+          <rect class="tile" x="507" y="322" width="155" height="44" rx="7"/>
+          <circle class="seat open" cx="519" cy="337" r="3.5"/>
+          <text class="t1" style="font-size:12.5px" x="529" y="341">Programme drafts</text><text class="t2" style="font-size:11px" x="529" y="357">AI writes, I publish</text>
+          <rect class="tile" x="507" y="374" width="155" height="44" rx="7"/>
+          <circle class="seat open" cx="519" cy="389" r="3.5"/>
+          <text class="t1" style="font-size:12.5px" x="529" y="393">Footage import</text><text class="t2" style="font-size:11px" x="529" y="409">renames clips</text>
+          <rect class="off" x="674" y="130" width="155" height="58" rx="8"/><text class="t1" x="686" y="154">Clinical</text><text class="t2" x="686" y="174">manager next</text>
+          <rect class="tile" x="674" y="270" width="155" height="44" rx="7"/>
+          <circle class="seat" cx="686" cy="285" r="3.5"/>
+          <text class="t1" style="font-size:12.5px" x="696" y="289">Rehab digest</text><text class="t2" style="font-size:11px" x="696" y="305">Wed, in the cloud</text>
+          <rect class="tile" x="674" y="322" width="155" height="44" rx="7"/>
+          <circle class="seat" cx="686" cy="337" r="3.5"/>
+          <text class="t1" style="font-size:12.5px" x="696" y="341">Red light briefing</text><text class="t2" style="font-size:11px" x="696" y="357">Mon, in the cloud</text>
+          <rect class="tile" x="674" y="374" width="155" height="44" rx="7"/>
+          <circle class="seat open" cx="686" cy="389" r="3.5"/>
+          <text class="t1" style="font-size:12.5px" x="696" y="393">Evidence summaries</text><text class="t2" style="font-size:11px" x="696" y="409">on a clinical question</text>
+          <rect class="off" x="841" y="130" width="155" height="58" rx="8"/><text class="t1" x="853" y="154">Technology</text><text class="t2" x="853" y="174">manager next</text>
+          <rect class="tile" x="841" y="270" width="155" height="44" rx="7"/>
+          <circle class="seat" cx="853" cy="285" r="3.5"/>
+          <text class="t1" style="font-size:12.5px" x="863" y="289">Nightly backup</text><text class="t2" style="font-size:11px" x="863" y="305">22:30, every night</text>
+          <rect class="tile" x="841" y="322" width="155" height="44" rx="7"/>
+          <circle class="seat open" cx="853" cy="337" r="3.5"/>
+          <text class="t1" style="font-size:12.5px" x="863" y="341">Code backup</text><text class="t2" style="font-size:11px" x="863" y="357">GitHub</text>
+          <rect class="tile" x="841" y="374" width="155" height="44" rx="7"/>
+          <circle class="seat" cx="853" cy="389" r="3.5"/>
+          <text class="t1" style="font-size:12.5px" x="863" y="393">Dashboards</text><text class="t2" style="font-size:11px" x="863" y="409">to-dos and content</text>
+          <rect class="tile" x="841" y="426" width="155" height="44" rx="7"/>
+          <circle class="seat open" cx="853" cy="441" r="3.5"/>
+          <text class="t1" style="font-size:12.5px" x="863" y="445">Phone control</text><text class="t2" style="font-size:11px" x="863" y="461">run it from anywhere</text>
+          <path class="redline" style="stroke-width:2" d="M171 202 C150 222 110 222 90 202" marker-end="url(#ao)"/><text class="t2 c redt" x="131" y="236">weekly status</text>
+          <text class="grp" x="6" y="258">WHAT EACH DEPARTMENT RUNS</text>
+          <rect class="hub" x="6" y="594" width="990" height="56" rx="10"/>
+          <text class="mono" style="font-size:13.5px" x="24" y="618">Shared knowledge base</text>
+          <text class="mono dim" x="24" y="638">my voice, audience, offers, writing rules and client notes by initials. Every agent reads it first.</text>
+          <circle class="seat" cx="330" cy="690" r="4"/><text class="t2" x="340" y="694">on a schedule or always on</text>
+          <circle class="seat open" cx="590" cy="690" r="4"/><text class="t2" x="600" y="694">when I ask</text>
+          <rect class="off" x="690" y="683" width="14" height="14" rx="3"/><text class="t2" x="712" y="694">next to build</text>
+          <rect class="human" x="810" y="683" width="14" height="14" rx="3"/><text class="t2" x="832" y="694">a person decides</text>
+          </svg>
+      </div>
+      <p>Each department has one AI manager with one job, and talks to the others through short written memos rather than through me. I come in once a week, for a capped number of approvals, and only for things that leave the business: emails, posts, client messages and money. Internal work, like reports and trackers, needs no sign-off.</p>
+      <p class="pull">I come in once a week, for a capped number of approvals, and only for things that leave the business.</p>
+      <div class="scroll">
+        <table class="map">
+          <thead><tr><th>Department</th><th>Running now</th><th>Built next</th></tr></thead>
+          <tbody>
+            <tr><td>Marketing</td><td>Growth Engine with its review council; social posting in Make.com; Instagram DM replies that send people the guide they asked for; a welcome email sequence for new subscribers; a Shorts builder and an animated graphics pipeline for each video</td><td>Split the Growth Engine into separate teams (YouTube, social, email)</td></tr>
+            <tr><td>Finance</td><td>Sunday bookkeeping run; Finance agent, its weekly report and its status to Marketing</td><td>Read card and payment platforms directly, not just the bank</td></tr>
+            <tr><td>Sales</td><td>Brand deal desk (quotes, contract checks, invoices); sales and consultation call notes that feed the Growth Engine; the pipeline itself is still kept by hand</td><td>Sales agent that keeps the pipeline and drafts follow-ups</td></tr>
+            <tr><td>Operations</td><td>Client workout app, where programmes written by AI arrive as drafts for me to check and publish; a camera footage import tool that files and renames every clip</td><td>Capacity tracking for clinic and online slots</td></tr>
+            <tr><td>Clinical</td><td>Weekly rehab research digest and red light briefing, each with ready-to-film scripts; evidence summaries when a clinical question comes up</td><td>A compliance reviewer for health claims and ad rules</td></tr>
+            <tr><td>Technology</td><td>Nightly backup of the whole knowledge base to the cloud; a private code backup; live dashboards for to-dos, content and the website launch; remote control from my phone</td><td>A check every morning that each agent actually ran</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="runin"><strong>Build rule.</strong> A new AI manager is only built once I've cleared my weekly approvals three weeks running. Any agent whose work I ignore three weeks running is paused. The structure only grows as fast as I can keep up with it.</p>
+    </div>
+  </section>
+
+  <section class="section" id="connected">
+    <div class="body wide">
+      <h3>How the departments connect</h3>
+      <p class="headline">When Finance finds a gap on Sunday evening, the marketing has already changed by Monday morning.</p>
+      <div class="panel art"><img src="assets/connect-tubes.jpg" alt="A pneumatic tube station marked Finance, Sunday sends a capsule labelled status: behind to a second station marked Marketing, Monday, which passes a stack of papers along a conveyor to a desk where a hand stamps the top sheet approved in red. A dashed red line loops from the desk back to Finance."></div>
+      <div class="panel">
+        <svg class="sys" viewBox="0 0 1000 500" role="img" aria-labelledby="cx-t cx-d">
+          <title id="cx-t">The weekly loop between Finance, Marketing and me</title>
+          <desc id="cx-d">Sunday evening Finance compares the month with the target and sends a status to Marketing. Monday morning Marketing re-ranks the week: if online sales are behind it adds an offer and a sales invite, if the clinic is behind it adds local patient check-ins. I approve the top five at eleven, the work goes out on Thursday, and the next Sunday Finance checks whether the gap moved.</desc>
+          <defs>
+            <marker id="ai" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="inkarrow"/></marker>
+            <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="redarrow"/></marker>
+            <marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="arrowfill"/></marker>
+          </defs>
+
+          <text class="grp c" x="120" y="30">SUNDAY 19:00</text>
+          <text class="grp c" x="380" y="30">MONDAY 09:00</text>
+          <text class="grp c redt" x="640" y="30">MONDAY 11:00</text>
+          <text class="grp c" x="880" y="30">THURSDAY</text>
+          <text class="t1 c" x="120" y="56">Finance</text>
+          <text class="t1 c" x="380" y="56">Marketing</text>
+          <text class="t1 c redt" x="640" y="56">Me</text>
+          <text class="t1 c" x="880" y="56">It goes out</text>
+
+          <rect class="tile strong" x="30" y="72" width="180" height="144" rx="10"/>
+          <text class="t2" x="46" y="98">Checks the books and</text>
+          <text class="t2" x="46" y="115">compares the month</text>
+          <text class="t2" x="46" y="132">with the target</text>
+          <text class="t2" x="46" y="160">Clinic</text><text class="t2" x="194" y="160" text-anchor="end">88%</text>
+          <rect class="barbg" x="46" y="166" width="148" height="7" rx="3"/><rect class="barfg" x="46" y="166" width="130" height="7" rx="3"/>
+          <text class="t2" x="46" y="192">Online</text><text class="t2" x="194" y="192" text-anchor="end">64%</text>
+          <rect class="barbg" x="46" y="198" width="148" height="7" rx="3"/><rect class="barfg" x="46" y="198" width="95" height="7" rx="3"/>
+
+          <path class="line" d="M212 144 L286 144" marker-end="url(#ai)"/>
+          <text class="t2 c" x="249" y="134">status</text>
+
+          <rect class="tile strong" x="290" y="72" width="180" height="144" rx="10"/>
+          <text class="t2" x="306" y="100">Reads the status,</text>
+          <text class="t2" x="306" y="117">re-ranks the week,</text>
+          <text class="t2" x="306" y="134">writes what's missing</text>
+          <text class="t2" x="306" y="151">and reviews it</text>
+          <text class="t2" x="306" y="185">Then sends Finance a</text>
+          <text class="t2" x="306" y="202">note of what changed</text>
+
+          <path class="line" d="M472 144 L546 144" marker-end="url(#ai)"/>
+          <text class="t2 c" x="509" y="134">top 5</text>
+
+          <rect class="human" x="550" y="72" width="180" height="144" rx="10"/>
+          <text class="t2" x="566" y="100">Approves, parks or</text>
+          <text class="t2" x="566" y="117">redoes each of the 5,</text>
+          <text class="t2" x="566" y="134">in one 45-minute slot</text>
+          <text class="grp redt" x="566" y="178">NOTHING GOES OUT</text>
+          <text class="grp redt" x="566" y="196">WITHOUT THIS STEP</text>
+
+          <path class="redline" d="M732 144 L786 144" marker-end="url(#ar)"/>
+
+          <rect class="tile" x="790" y="72" width="180" height="144" rx="10"/>
+          <text class="t2" x="806" y="100">The Thursday email,</text>
+          <text class="t2" x="806" y="117">social posts and</text>
+          <text class="t2" x="806" y="134">personal invites</text>
+
+          <text class="grp" x="30" y="312">THIS WEEK'S</text>
+          <text class="grp" x="30" y="328">CHOICE</text>
+          <path class="dash" d="M380 216 C380 262 225 258 225 296"/>
+          <path class="thick" d="M380 216 L380 296"/>
+          <path class="thick" d="M380 216 C380 262 535 258 535 296"/>
+          <rect class="off" x="160" y="296" width="130" height="62" rx="8"/>
+          <text class="t1 dim" x="173" y="322">On track</text><text class="t2" x="173" y="342">normal week</text>
+          <rect class="tile strong" x="315" y="296" width="130" height="62" rx="8"/>
+          <text class="t1" x="328" y="322">Online behind</text><text class="t2" x="328" y="342">offer + sales invite</text>
+          <rect class="tile strong" x="470" y="296" width="130" height="62" rx="8"/>
+          <text class="t1" x="483" y="322">Clinic behind</text><text class="t2" x="483" y="342">local check-ins</text>
+          <text class="t2 ital c" x="380" y="384">Example: both streams behind, so both changes run</text>
+
+          <path class="loopline" d="M880 218 V430 Q880 446 864 446 H136 Q120 446 120 430 V222" marker-end="url(#ag)"/>
+          <text class="t2 ital c" x="500" y="470">Next Sunday, Finance checks whether those streams moved</text>
+        </svg>
+      </div>
+      <p class="note">Example figures. Each percentage is a stream's forecast as a share of its monthly target.</p>
+      <p class="runin"><strong>Why it matters.</strong> Before this link, Finance wrote a memo when the month was behind and nothing read it. I was the only connection between the two. Now the departments pass work to each other directly, and I come in at one point: the Monday approval.</p>
+    </div>
+  </section>
+</article>
+
+<section class="page closing" id="help">
+  <section class="section part">
+    <div class="body">
+      <h2>How AI could help your business</h2>
+      <p>Everything in this portfolio was built for a small business, but the problems underneath it are the same ones I'd expect to find in most teams: more information coming in than anyone has time to read, work that has to be written or checked every single week, and departments that only talk to each other when someone remembers to pass something on. That's where I think AI earns its place, as long as a person stays in charge of the decisions.</p>
+
+      <h3>Where it helps most</h3>
+      <div class="scroll">
+        <table class="map">
+          <thead><tr><th>Kind of work</th><th>In my business</th><th>In a company</th></tr></thead>
+          <tbody>
+            <tr><td>Reading and sorting a lot of input</td><td>480 comments a week sorted into themes (case study 1)</td><td>Support tickets, reviews, sales calls and survey answers</td></tr>
+            <tr><td>First drafts that a person checks</td><td>A post written for each platform, then reviewed (case study 3)</td><td>Replies, help articles, reports and campaign copy</td></tr>
+            <tr><td>Weekly checking and reporting</td><td>Bank lines matched to invoices and the month tracked against target (case study 2)</td><td>Reconciliations, pipeline reviews and weekly business reports</td></tr>
+            <tr><td>Handovers between teams</td><td>Finance's Sunday status changing Monday's marketing (case study 4)</td><td>Finance, sales and marketing working from the same picture</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>How I'd bring it into a team</h3>
+      <ol class="steps">
+        <li><strong>Start with the job that keeps slipping.</strong> I'd ask the team what they never quite get round to, or what takes far longer than it should, and pick one of those to start with.</li>
+        <li><strong>Decide where a person signs off.</strong> Before anything is automated, I'd agree who approves the output, when, and how long that should take them, and design the system backwards from that moment.</li>
+        <li><strong>Write down what good looks like.</strong> The quality rules are written before the system runs, so the AI is checked against something specific, and anything that fails goes to a person with a note explaining why.</li>
+        <li><strong>Build one small system and run it every week.</strong> One job on one schedule, measured from the first week, with the people who'll use it involved from the start.</li>
+        <li><strong>Only then connect teams.</strong> Once a few systems are trusted on their own, they can start passing work to each other, the way my Finance and Marketing systems now do.</li>
+      </ol>
+
+      <h3>How I'd measure it</h3>
+      <p>I'd judge it on four things: the hours given back to the team each week, the things that no longer get missed, how many decisions are now based on real numbers rather than gut feel, and whether people actually use it. That last one matters most. In my own business, any agent whose work I ignore three weeks running gets paused, because a system nobody uses only adds work.</p>
+      <p>To be honest, everything here was built for my own business, not inside a larger company. What I'd bring is a method I've tested in real weeks: start small, keep a person in charge of the decisions, and only build what people will actually use.</p>
+
+      <h3>Get in touch</h3>
+      <p>If you'd like to talk about how this could work in your team, I'd love to hear from you.</p>
+      <dl class="contact">
+        <div><dt>Email</dt><dd>ashleyridout@hotmail.co.uk</dd></div>
+        <div><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/ashleyridout">linkedin.com/in/ashleyridout</a></dd></div>
+      </dl>
+    </div>
+  </section>
+</section>
+
+<footer>
+  <div class="page">
+    <span>Ashley Ridout &middot; AI implementation portfolio</span>
+    <span>November 2026</span>
+  </div>
+</footer>
+
+</body>
+</html>
